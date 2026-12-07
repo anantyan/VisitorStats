@@ -1,0 +1,163 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/cardRoot"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginHorizontal="16dp"
+    android:layout_marginBottom="12dp"
+    android:stateListAnimator="@animator/card_press_scale"
+    app:cardBackgroundColor="@color/card_surface"
+    app:cardElevation="0dp"
+    app:shapeAppearanceOverlay="@style/ShapeAppearance.VisitorStats.Card"
+    app:strokeColor="@color/hairline_border"
+    app:strokeWidth="1dp">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingStart="14dp"
+        android:paddingTop="14dp"
+        android:paddingEnd="16dp"
+        android:paddingBottom="14dp">
+
+        <View
+            android:id="@+id/viewAccentStrip"
+            android:layout_width="4dp"
+            android:layout_height="0dp"
+            android:background="@drawable/bg_accent_strip"
+            app:layout_constraintBottom_toBottomOf="@id/progressTraffic"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="@id/tvDate" />
+
+        <TextView
+            android:id="@+id/tvDate"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="12dp"
+            android:background="@drawable/bg_pill_date"
+            android:drawablePadding="5dp"
+            android:fontFamily="sans-serif-medium"
+            android:fontFeatureSettings="tnum"
+            android:gravity="center_vertical"
+            android:paddingHorizontal="10dp"
+            android:paddingVertical="4dp"
+            android:textColor="@color/date_pill_text"
+            android:textSize="11sp"
+            app:drawableStartCompat="@drawable/ic_calendar"
+            app:drawableTint="@color/date_pill_text"
+            app:layout_constraintStart_toEndOf="@id/viewAccentStrip"
+            app:layout_constraintTop_toTopOf="parent"
+            tools:text="2026-12-01" />
+
+        <TextView
+            android:id="@+id/tvSavedStatus"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_pill_unsaved"
+            android:fontFamily="sans-serif-medium"
+            android:paddingHorizontal="10dp"
+            android:paddingVertical="4dp"
+            android:textColor="@color/unsaved_pill_text"
+            android:textSize="11sp"
+            app:layout_constraintBottom_toBottomOf="@id/tvDate"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="@id/tvDate"
+            tools:text="Belum Tersimpan" />
+
+        <TextView
+            android:id="@+id/tvLabel"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="12dp"
+            android:layout_marginTop="12dp"
+            android:layout_marginEnd="12dp"
+            android:ellipsize="end"
+            android:fontFamily="sans-serif-medium"
+            android:maxLines="2"
+            android:textColor="@color/ink_primary"
+            android:textSize="17sp"
+            app:layout_constraintEnd_toStartOf="@id/tvVisits"
+            app:layout_constraintStart_toEndOf="@id/viewAccentStrip"
+            app:layout_constraintTop_toBottomOf="@id/tvDate"
+            tools:text="Transfer Bank" />
+
+        <TextView
+            android:id="@+id/tvVisits"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFamily="sans-serif-medium"
+            android:fontFeatureSettings="tnum"
+            android:letterSpacing="-0.02"
+            android:textColor="@color/primary_teal"
+            android:textSize="22sp"
+            app:layout_constraintBaseline_toBaselineOf="@id/tvLabel"
+            app:layout_constraintEnd_toEndOf="parent"
+            tools:text="1.520" />
+
+        <TextView
+            android:id="@+id/tvVisitsCaption"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFamily="sans-serif"
+            android:text="@string/label_visits_caption"
+            android:textColor="@color/ink_muted"
+            android:textSize="11sp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/tvVisits" />
+
+        <ProgressBar
+            android:id="@+id/progressTraffic"
+            style="?android:attr/progressBarStyleHorizontal"
+            android:layout_width="0dp"
+            android:layout_height="6dp"
+            android:layout_marginStart="12dp"
+            android:layout_marginTop="14dp"
+            android:max="100"
+            android:progressDrawable="@drawable/bg_traffic_progress"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toEndOf="@id/viewAccentStrip"
+            app:layout_constraintTop_toBottomOf="@id/tvVisitsCaption"
+            tools:progress="42" />
+
+        <View
+            android:id="@+id/dividerActions"
+            android:layout_width="0dp"
+            android:layout_height="1dp"
+            android:layout_marginTop="14dp"
+            android:background="@color/divider_subtle"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/progressTraffic" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnDetail"
+            style="@style/Widget.VisitorStats.Button.Detail"
+            android:layout_width="0dp"
+            android:layout_height="40dp"
+            android:layout_marginTop="12dp"
+            android:layout_marginEnd="6dp"
+            android:text="@string/action_detail"
+            app:icon="@drawable/ic_chevron_right"
+            app:iconGravity="end"
+            app:layout_constraintEnd_toStartOf="@id/btnSave"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/dividerActions" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnSave"
+            style="@style/Widget.VisitorStats.Button.Save"
+            android:layout_width="0dp"
+            android:layout_height="40dp"
+            android:layout_marginStart="6dp"
+            android:layout_marginTop="12dp"
+            android:text="@string/action_save"
+            app:icon="@drawable/ic_bookmark_add"
+            app:iconGravity="textStart"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toEndOf="@id/btnDetail"
+            app:layout_constraintTop_toBottomOf="@id/dividerActions" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</com.google.android.material.card.MaterialCardView>

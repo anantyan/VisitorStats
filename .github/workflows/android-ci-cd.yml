@@ -1,0 +1,153 @@
+name: Android Debug CI/CD
+
+on:
+  push:
+    branches:
+      - main
+    tags:
+      - "v*"
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ !startsWith(github.ref, 'refs/tags/') }}
+
+jobs:
+  test_and_build_debug:
+    name: Unit & Integration Tests + Debug APK
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 25
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "25"
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Accept Android SDK licenses
+        run: yes | sdkmanager --licenses > /dev/null 2>&1 || true
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Cache Robolectric Maven repository
+        uses: actions/cache@v4
+        with:
+          path: ~/.m2/repository
+          key: ${{ runner.os }}-robolectric-m2-${{ hashFiles('gradle/libs.versions.toml') }}
+          restore-keys: |
+            ${{ runner.os }}-robolectric-m2-
+
+      - name: Grant execute permission for gradlew
+        run: chmod +x gradlew
+
+      - name: Run Unit & Integration Tests
+        run: ./gradlew :app:testDebugUnitTest --stacktrace --console=plain
+
+      - name: Upload Test Reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-debug-reports
+          path: app/build/reports/tests/testDebugUnitTest
+          retention-days: 14
+
+      - name: Build Debug APK
+        run: ./gradlew :app:assembleDebug --stacktrace --console=plain
+
+      - name: Package Versioned Debug APK
+        id: package_apk
+        shell: bash
+        run: |
+          mkdir -p dist
+          if [[ "${GITHUB_REF}" == refs/tags/v* ]]; then
+            APK_NAME="VisitorStats-${GITHUB_REF_NAME}-debug.apk"
+          else
+            SHORT_SHA="${GITHUB_SHA::7}"
+            APK_NAME="VisitorStats-debug-${SHORT_SHA}.apk"
+          fi
+          cp app/build/outputs/apk/debug/app-debug.apk "dist/${APK_NAME}"
+          APK_SHA256=$(sha256sum "dist/${APK_NAME}" | awk '{print $1}')
+          echo "apk_name=${APK_NAME}" >> "$GITHUB_OUTPUT"
+          echo "apk_sha256=${APK_SHA256}" >> "$GITHUB_OUTPUT"
+
+          {
+            echo "### Android Debug CI/CD Summary"
+            echo "- **Ref:** \`${GITHUB_REF_NAME}\`"
+            echo "- **Build Variant:** \`debug\`"
+            echo "- **Tests:** Unit & Integration Tests (\`:app:testDebugUnitTest\`) passed"
+            echo "- **APK:** \`${APK_NAME}\`"
+            echo "- **SHA-256:** \`${APK_SHA256}\`"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload Debug APK Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: visitor-stats-debug-apk
+          path: dist/*.apk
+          retention-days: 14
+
+  release_debug_apk:
+    name: Publish Tag Release & Changelog
+    needs: test_and_build_debug
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Download Debug APK Artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: visitor-stats-debug-apk
+          path: dist
+
+      - name: Create or Update GitHub Release with Changelog & Debug APK
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        shell: bash
+        run: |
+          APK_FILE="dist/VisitorStats-${TAG}-debug.apk"
+          if [[ ! -f "${APK_FILE}" ]]; then
+            echo "Expected APK not found: ${APK_FILE}"
+            exit 1
+          fi
+
+          APK_SHA256=$(sha256sum "${APK_FILE}" | awk '{print $1}')
+          APK_SIZE=$(du -h "${APK_FILE}" | awk '{print $1}')
+
+          NOTES=$(cat <<EOF
+          ### Debug Build Info
+          - **Tag:** \`${TAG}\`
+          - **Build Variant:** \`debug\` (No release/flavor builds)
+          - **Artifact:** \`VisitorStats-${TAG}-debug.apk\` (${APK_SIZE})
+          - **SHA-256:** \`${APK_SHA256}\`
+          - **Verification:** Unit Tests & Integration Tests (\`:app:testDebugUnitTest\`) passed
+          EOF
+          )
+
+          if gh release view "${TAG}" > /dev/null 2>&1; then
+            gh release upload "${TAG}" "${APK_FILE}" --clobber
+            gh release edit "${TAG}" --title "Visitor Stats ${TAG} (Debug)" --notes "${NOTES}"
+          else
+            gh release create "${TAG}" "${APK_FILE}" \
+              --title "Visitor Stats ${TAG} (Debug)" \
+              --notes "${NOTES}" \
+              --generate-notes
+          fi

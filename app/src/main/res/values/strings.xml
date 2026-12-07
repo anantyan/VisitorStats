@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Visitor Stats</string>
+    <string name="hero_eyebrow">TELEMETRI HALAMAN</string>
+    <string name="hero_title">Statistik Kunjungan</string>
+    <string name="hero_pod_total_visits">TOTAL KUNJUNGAN</string>
+    <string name="hero_pod_saved_local">TERSIMPAN LOKAL</string>
+    <string name="hero_saved_format">%1$d / %2$d halaman</string>
+
+    <string name="action_reload">Reload</string>
+    <string name="action_detail">Detail</string>
+    <string name="action_save">Save</string>
+    <string name="action_saved">Tersimpan</string>
+    <string name="action_retry">Coba Lagi</string>
+    <string name="action_save_local">Simpan ke Database Lokal</string>
+    <string name="action_already_saved_local">Sudah Tersimpan di Lokal</string>
+    <string name="cd_back">Kembali</string>
+    <string name="cd_reload">Reload data dan bersihkan cache lokal</string>
+
+    <string name="status_saved_short">Tersimpan</string>
+    <string name="status_unsaved_short">Belum Tersimpan</string>
+    <string name="status_saved_full">Tersimpan di database lokal</string>
+    <string name="status_unsaved_full">Belum tersimpan di database lokal</string>
+
+    <string name="label_visits_caption">kunjungan</string>
+    <string name="detail_header_title">Detail Statistik</string>
+    <string name="detail_traffic_share_label">Porsi trafik terhadap halaman tertinggi</string>
+    <string name="detail_metric_visits">Total Kunjungan</string>
+    <string name="detail_metric_uniq_visitors">Pengunjung Unik</string>
+    <string name="detail_metric_actions">Total Aksi</string>
+    <string name="detail_metric_avg_time">Rata-rata Durasi</string>
+    <string name="detail_info_section_title">Informasi Lengkap</string>
+    <string name="detail_field_id">ID Data</string>
+    <string name="detail_field_date">Tanggal</string>
+    <string name="detail_field_label">Label Halaman</string>
+    <string name="detail_field_description">Deskripsi</string>
+    <string name="detail_field_local_status">Status Penyimpanan</string>
+
+    <string name="empty_title">Belum Ada Data Statistik</string>
+    <string name="empty_subtitle">Data statistik kunjungan halaman kosong. Tekan Reload untuk mengambil ulang data terbaru.</string>
+    <string name="error_title">Gagal Memuat Statistik</string>
+
+    <string name="msg_saved_success">\"%1$s\" disimpan ke database lokal.</string>
+    <string name="msg_already_saved">\"%1$s\" sudah tersimpan sebelumnya.</string>
+    <string name="msg_reload_success">Data lokal dibersihkan dan %1$d statistik dimuat ulang.</string>
+    <string name="msg_reload_error">Data lokal dibersihkan, namun gagal mengambil data: %1$s</string>
+</resources>

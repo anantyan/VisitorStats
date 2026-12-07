@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Base.Theme.VisitorStats" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/primary_teal</item>
+        <item name="colorOnPrimary">@color/on_primary_teal</item>
+        <item name="colorPrimaryContainer">@color/primary_container_teal</item>
+        <item name="colorOnPrimaryContainer">@color/on_primary_container_teal</item>
+        <item name="colorSecondary">@color/secondary_slate</item>
+        <item name="colorSecondaryContainer">@color/secondary_container_slate</item>
+        <item name="colorOnSecondaryContainer">@color/on_secondary_container_slate</item>
+        <item name="android:colorBackground">@color/canvas_bg</item>
+        <item name="colorSurface">@color/card_surface</item>
+        <item name="colorSurfaceContainer">@color/card_surface</item>
+        <item name="colorOnSurface">@color/ink_primary</item>
+        <item name="colorOnSurfaceVariant">@color/ink_secondary</item>
+        <item name="colorOutlineVariant">@color/hairline_border</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+    </style>
+</resources>

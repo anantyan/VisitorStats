@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Core Brand & Canvas -->
+    <color name="canvas_bg">#F4F6F5</color>
+    <color name="card_surface">#FFFFFF</color>
+    <color name="card_surface_elevated">#FAFCFB</color>
+    <color name="hairline_border">#E1E8E5</color>
+
+    <!-- Obsidian Hero Surface (Always dark editorial anchor) -->
+    <color name="hero_bg_start">#0C1B1A</color>
+    <color name="hero_bg_end">#132A27</color>
+    <color name="hero_glow_tint">#1F2DD4BF</color>
+    <color name="hero_pod_fill">#18FFFFFF</color>
+    <color name="hero_pod_stroke">#28FFFFFF</color>
+    <color name="hero_text_primary">#F4FAF8</color>
+    <color name="hero_text_secondary">#A3BEB8</color>
+    <color name="hero_accent">#2DD4BF</color>
+    <color name="hero_reload_bg">#1D3B37</color>
+    <color name="hero_reload_stroke">#335E58</color>
+
+    <!-- Material 3 Semantic Tokens -->
+    <color name="primary_teal">#0D7A6F</color>
+    <color name="on_primary_teal">#FFFFFF</color>
+    <color name="primary_container_teal">#D5F2EC</color>
+    <color name="on_primary_container_teal">#063D37</color>
+    <color name="secondary_slate">#465D59</color>
+    <color name="secondary_container_slate">#E6ECEA</color>
+    <color name="on_secondary_container_slate">#1E2E2B</color>
+
+    <!-- Text Hierarchy -->
+    <color name="ink_primary">#0E1A18</color>
+    <color name="ink_secondary">#5B6B67</color>
+    <color name="ink_muted">#879793</color>
+
+    <!-- Saved vs Unsaved Status Pills -->
+    <color name="saved_pill_bg">#E3F7F2</color>
+    <color name="saved_pill_stroke">#8ADAC7</color>
+    <color name="saved_pill_text">#095C50</color>
+    <color name="unsaved_pill_bg">#EFF2F1</color>
+    <color name="unsaved_pill_stroke">#D6DFDC</color>
+    <color name="unsaved_pill_text">#546360</color>
+
+    <!-- Date & ID Pills -->
+    <color name="date_pill_bg">#EEF3F2</color>
+    <color name="date_pill_stroke">#DCE5E2</color>
+    <color name="date_pill_text">#394B47</color>
+
+    <!-- Accent Strip & Progress Bar -->
+    <color name="strip_unsaved">#CBD6D3</color>
+    <color name="strip_saved">#0D7A6F</color>
+    <color name="progress_track">#E6EEEC</color>
+    <color name="progress_fill_start">#0D7A6F</color>
+    <color name="progress_fill_end">#2DD4BF</color>
+
+    <!-- Metric Icon Tints -->
+    <color name="metric_visits_bg">#E2F5F1</color>
+    <color name="metric_visits_fg">#0D7A6F</color>
+    <color name="metric_visitors_bg">#E8EFFD</color>
+    <color name="metric_visitors_fg">#2B59C3</color>
+    <color name="metric_actions_bg">#FDF0E2</color>
+    <color name="metric_actions_fg">#B96411</color>
+    <color name="metric_duration_bg">#EFEAFE</color>
+    <color name="metric_duration_fg">#6644C4</color>
+
+    <!-- Feedback & Skeleton -->
+    <color name="error_bg">#FDECEC</color>
+    <color name="error_fg">#B3261E</color>
+    <color name="skeleton_block">#E2E8E6</color>
+    <color name="divider_subtle">#EAF0EE</color>
+</resources>
